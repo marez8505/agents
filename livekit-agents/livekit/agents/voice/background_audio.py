@@ -6,7 +6,14 @@ import contextlib
 import enum
 import random
 from collections.abc import AsyncGenerator, AsyncIterator, Generator
-from importlib.resources import as_file, files
+try:
+    from importlib_resources import as_file, files  # type: ignore[import-not-found]
+except ImportError:
+    import importlib
+
+    _ir = importlib.import_module("importlib.resources")
+    as_file = _ir.as_file
+    files = _ir.files
 from typing import Any, NamedTuple, Union, cast
 
 import numpy as np
